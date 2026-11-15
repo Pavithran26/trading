@@ -1,23 +1,27 @@
 name: Sync upstream OpenAlgo
 
 on:
+  # Poll upstream frequently. GitHub Actions cannot subscribe directly to
+  # push events in a repository we do not administer.
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
-  group: sync-upstream-main
+  group: sync-upstream-branch
   cancel-in-progress: false
 
 jobs:
   sync:
     if: github.repository == 'Pavithran26/openalgo'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Check out fork main with full history
+      - name: Check out repository with full history
         uses: actions/checkout@v4
         with:
           ref: main
@@ -29,15 +33,48 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Fetch upstream main
+      - name: Fetch fork and upstream
         run: |
           git remote add upstream https://github.com/marketcalls/openalgo.git
+          git fetch origin main
           git fetch upstream main
 
-      - name: Merge upstream without overwriting fork commits
+      - name: Prepare persistent sync branch
         run: |
-          git checkout main
-          git merge --no-edit upstream/main
+          if git ls-remote --exit-code --heads origin upstream-sync >/dev/null 2>&1; then
+            git fetch origin upstream-sync
+            git checkout -B upstream-sync origin/upstream-sync
+          else
+            git checkout -B upstream-sync origin/main
+          fi
 
-      - name: Push updated main to this fork
-        run: git push origin HEAD:main
+      - name: Merge latest fork main
+        run: git merge --no-edit origin/main
+
+      - name: Merge latest upstream main
+        run: git merge --no-edit upstream/main
+
+      - name: Push updated sync branch
+        run: git push origin HEAD:upstream-sync
+
+      - name: Create or update pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$(git rev-list --count origin/main..HEAD)" -eq 0 ]; then
+            echo "Sync branch has no changes compared with main."
+            exit 0
+          fi
+
+          PR_NUMBER="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$GITHUB_REPOSITORY_OWNER:upstream-sync" --base main --state open --json number --jq '.[0].number // empty')"
+
+          if [ -z "$PR_NUMBER" ]; then
+            gh pr create \
+              --repo "$GITHUB_REPOSITORY" \
+              --base main \
+              --head upstream-sync \
+              --title "chore: sync latest upstream OpenAlgo" \
+              --body "Automated sync from marketcalls/openalgo:main into the fork's upstream-sync branch. Review conflicts, CI results, and custom fork changes before merging."
+          else
+            echo "Existing upstream sync PR #$PR_NUMBER will include the newly pushed commits."
+          fi
