@@ -28,6 +28,7 @@ const NotFound = lazy(() => import('@/pages/NotFound'))
 
 // Broker auth
 const BrokerSelect = lazy(() => import('@/pages/BrokerSelect'))
+const BrokerConfig = lazy(() => import('@/pages/BrokerConfig'))
 const BrokerTOTP = lazy(() => import('@/pages/BrokerTOTP'))
 const SamcoAuth = lazy(() => import('@/pages/SamcoAuth'))
 
@@ -147,6 +148,10 @@ const TelegramAnalytics = lazy(() => import('@/pages/telegram/TelegramAnalytics'
 // WhatsApp pages
 const WhatsAppIndex = lazy(() => import('@/pages/whatsapp/WhatsAppIndex'))
 
+// Alert channels: every channel on /alerts, Slack and Discord setup
+const AlertsIndex = lazy(() => import('@/pages/alerts/AlertsIndex'))
+const WebhookChannelSetup = lazy(() => import('@/pages/alerts/WebhookChannelSetup'))
+
 // Logs & Monitoring pages
 const LogsIndex = lazy(() => import('@/pages/LogsIndex'))
 const LiveLogs = lazy(() => import('@/pages/Logs'))
@@ -180,6 +185,7 @@ function App() {
 
               {/* Broker auth routes */}
               <Route path="/broker" element={<BrokerSelect />} />
+              <Route path="/broker/config" element={<BrokerConfig />} />
               <Route path="/broker/:broker/totp" element={<BrokerTOTP />} />
               <Route path="/broker/samco/auth" element={<SamcoAuth />} />
               {/* Dynamic broker TOTP routes for all supported brokers */}
@@ -294,6 +300,9 @@ function App() {
                 <Route path="/telegram/users" element={<TelegramUsers />} />
                 <Route path="/telegram/analytics" element={<TelegramAnalytics />} />
                 <Route path="/whatsapp" element={<WhatsAppIndex />} />
+                <Route path="/alerts" element={<AlertsIndex />} />
+                <Route path="/slack" element={<WebhookChannelSetup channel="slack" />} />
+                <Route path="/discord" element={<WebhookChannelSetup channel="discord" />} />
                 {/* Phase 7: Logs & Monitoring */}
                 <Route path="/logs" element={<LogsIndex />} />
                 <Route path="/logs/live" element={<LiveLogs />} />
