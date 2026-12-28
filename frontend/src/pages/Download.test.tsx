@@ -36,16 +36,16 @@ describe('Download', () => {
     )
   })
 
-  it('keeps every way to use OpenAlgo, with the Play and TV links', () => {
+  it('keeps every way to use TradeMart, with the Play and TV links', () => {
     renderDownload()
 
-    const ways = screen.getByText('Ways to use OpenAlgo').nextElementSibling
+    const ways = screen.getByText('Ways to use TradeMart').nextElementSibling
     if (!(ways instanceof HTMLElement)) throw new Error('the ways list is missing')
     expect(
       within(ways)
         .getAllByRole('term')
         .map((term) => term.textContent)
-    ).toEqual(['OpenAlgo web', 'OpenAlgo Desktop', 'Android', 'Android TV', 'iOS'])
+    ).toEqual(['TradeMart web', 'OpenAlgo Desktop', 'Android', 'Android TV', 'iOS'])
     expect(within(ways).getByRole('link', { name: 'Google Play' })).toHaveAttribute(
       'href',
       'https://play.google.com/store/apps/details?id=in.openalgo.mobile'
@@ -56,7 +56,7 @@ describe('Download', () => {
     )
     expect(
       screen.getByText(
-        'Connects to all 40 brokers of OpenAlgo web, Indian brokers and crypto exchanges alike.'
+        'Connects to all 40 brokers of TradeMart web, Indian brokers and crypto exchanges alike.'
       )
     ).toBeInTheDocument()
   })
