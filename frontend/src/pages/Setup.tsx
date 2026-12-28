@@ -161,7 +161,7 @@ export default function Setup() {
               Initial <span className="text-foreground">Setup</span>
             </PlateTitle>
             <p className={LEAD}>
-              Welcome to OpenAlgo! Create your administrator account to get started with algorithmic
+              Welcome to TradeMart! Create your administrator account to get started with algorithmic
               trading. This account will have full access to manage the platform.
             </p>
           </div>
