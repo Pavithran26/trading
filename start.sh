@@ -209,6 +209,42 @@ else
             FERNET_SALT_LINE="FERNET_SALT = '$FERNET_SALT'"
         fi
 
+        # Encode CSP values as valid dotenv double-quoted strings. They contain
+        # single quotes such as 'self', which must not be nested in single quotes.
+        dotenv_quote() {
+            /app/.venv/bin/python -c 'import json, sys; print(json.dumps(sys.argv[1]))' "$1"
+        }
+
+        CSP_DEFAULT_SRC_DEFAULT="'self'"
+        CSP_SCRIPT_SRC_DEFAULT="'self' 'unsafe-inline' https://cdn.socket.io https://static.cloudflareinsights.com"
+        CSP_STYLE_SRC_DEFAULT="'self' 'unsafe-inline'"
+        CSP_IMG_SRC_DEFAULT="'self' data:"
+        CSP_CONNECT_SRC_DEFAULT="'self' wss://${HOST_DOMAIN} wss: ws: https://cdn.socket.io"
+        CSP_FONT_SRC_DEFAULT="'self'"
+        CSP_OBJECT_SRC_DEFAULT="'none'"
+        CSP_MEDIA_SRC_DEFAULT="'self' data: https://*.amazonaws.com https://*.cloudfront.net"
+        CSP_FRAME_SRC_DEFAULT="'self'"
+        CSP_FORM_ACTION_DEFAULT="'self'"
+        CSP_FRAME_ANCESTORS_DEFAULT="'self'"
+        CSP_BASE_URI_DEFAULT="'self'"
+        CSP_UPGRADE_INSECURE_REQUESTS_DEFAULT="TRUE"
+        CSP_REPORT_URI_DEFAULT=""
+
+        CSP_DEFAULT_SRC_DOTENV=$(dotenv_quote "${CSP_DEFAULT_SRC:-$CSP_DEFAULT_SRC_DEFAULT}")
+        CSP_SCRIPT_SRC_DOTENV=$(dotenv_quote "${CSP_SCRIPT_SRC:-$CSP_SCRIPT_SRC_DEFAULT}")
+        CSP_STYLE_SRC_DOTENV=$(dotenv_quote "${CSP_STYLE_SRC:-$CSP_STYLE_SRC_DEFAULT}")
+        CSP_IMG_SRC_DOTENV=$(dotenv_quote "${CSP_IMG_SRC:-$CSP_IMG_SRC_DEFAULT}")
+        CSP_CONNECT_SRC_DOTENV=$(dotenv_quote "${CSP_CONNECT_SRC:-$CSP_CONNECT_SRC_DEFAULT}")
+        CSP_FONT_SRC_DOTENV=$(dotenv_quote "${CSP_FONT_SRC:-$CSP_FONT_SRC_DEFAULT}")
+        CSP_OBJECT_SRC_DOTENV=$(dotenv_quote "${CSP_OBJECT_SRC:-$CSP_OBJECT_SRC_DEFAULT}")
+        CSP_MEDIA_SRC_DOTENV=$(dotenv_quote "${CSP_MEDIA_SRC:-$CSP_MEDIA_SRC_DEFAULT}")
+        CSP_FRAME_SRC_DOTENV=$(dotenv_quote "${CSP_FRAME_SRC:-$CSP_FRAME_SRC_DEFAULT}")
+        CSP_FORM_ACTION_DOTENV=$(dotenv_quote "${CSP_FORM_ACTION:-$CSP_FORM_ACTION_DEFAULT}")
+        CSP_FRAME_ANCESTORS_DOTENV=$(dotenv_quote "${CSP_FRAME_ANCESTORS:-$CSP_FRAME_ANCESTORS_DEFAULT}")
+        CSP_BASE_URI_DOTENV=$(dotenv_quote "${CSP_BASE_URI:-$CSP_BASE_URI_DEFAULT}")
+        CSP_UPGRADE_INSECURE_REQUESTS_DOTENV=$(dotenv_quote "${CSP_UPGRADE_INSECURE_REQUESTS:-$CSP_UPGRADE_INSECURE_REQUESTS_DEFAULT}")
+        CSP_REPORT_URI_DOTENV=$(dotenv_quote "${CSP_REPORT_URI:-$CSP_REPORT_URI_DEFAULT}")
+
         cat > "$ENV_FILE" << EOF
 # OpenAlgo Environment Configuration File
 # Auto-generated from environment variables
@@ -297,20 +333,20 @@ CORS_MAX_AGE = '${CORS_MAX_AGE:-86400}'
 # CSP Configuration
 CSP_ENABLED = '${CSP_ENABLED:-TRUE}'
 CSP_REPORT_ONLY = '${CSP_REPORT_ONLY:-FALSE}'
-CSP_DEFAULT_SRC = '${CSP_DEFAULT_SRC:-"'"'"'self'"'"'"}'
-CSP_SCRIPT_SRC = '${CSP_SCRIPT_SRC:-"'"'"'self'"'"' '"'"'unsafe-inline'"'"' https://cdn.socket.io https://static.cloudflareinsights.com"}'
-CSP_STYLE_SRC = '${CSP_STYLE_SRC:-"'"'"'self'"'"' '"'"'unsafe-inline'"'"'"}'
-CSP_IMG_SRC = '${CSP_IMG_SRC:-"'"'"'self'"'"' data:"}'
-CSP_CONNECT_SRC = '${CSP_CONNECT_SRC:-"'"'"'self'"'"' wss://${HOST_DOMAIN} wss: ws: https://cdn.socket.io"}'
-CSP_FONT_SRC = '${CSP_FONT_SRC:-"'"'"'self'"'"'"}'
-CSP_OBJECT_SRC = '${CSP_OBJECT_SRC:-"'"'"'none'"'"'"}'
-CSP_MEDIA_SRC = '${CSP_MEDIA_SRC:-"'"'"'self'"'"' data: https://*.amazonaws.com https://*.cloudfront.net"}'
-CSP_FRAME_SRC = '${CSP_FRAME_SRC:-"'"'"'self'"'"'"}'
-CSP_FORM_ACTION = '${CSP_FORM_ACTION:-"'"'"'self'"'"'"}'
-CSP_FRAME_ANCESTORS = '${CSP_FRAME_ANCESTORS:-"'"'"'self'"'"'"}'
-CSP_BASE_URI = '${CSP_BASE_URI:-"'"'"'self'"'"'"}'
-CSP_UPGRADE_INSECURE_REQUESTS = '${CSP_UPGRADE_INSECURE_REQUESTS:-TRUE}'
-CSP_REPORT_URI = '${CSP_REPORT_URI:-}'
+CSP_DEFAULT_SRC = ${CSP_DEFAULT_SRC_DOTENV}
+CSP_SCRIPT_SRC = ${CSP_SCRIPT_SRC_DOTENV}
+CSP_STYLE_SRC = ${CSP_STYLE_SRC_DOTENV}
+CSP_IMG_SRC = ${CSP_IMG_SRC_DOTENV}
+CSP_CONNECT_SRC = ${CSP_CONNECT_SRC_DOTENV}
+CSP_FONT_SRC = ${CSP_FONT_SRC_DOTENV}
+CSP_OBJECT_SRC = ${CSP_OBJECT_SRC_DOTENV}
+CSP_MEDIA_SRC = ${CSP_MEDIA_SRC_DOTENV}
+CSP_FRAME_SRC = ${CSP_FRAME_SRC_DOTENV}
+CSP_FORM_ACTION = ${CSP_FORM_ACTION_DOTENV}
+CSP_FRAME_ANCESTORS = ${CSP_FRAME_ANCESTORS_DOTENV}
+CSP_BASE_URI = ${CSP_BASE_URI_DOTENV}
+CSP_UPGRADE_INSECURE_REQUESTS = ${CSP_UPGRADE_INSECURE_REQUESTS_DOTENV}
+CSP_REPORT_URI = ${CSP_REPORT_URI_DOTENV}
 
 # CSRF Configuration
 CSRF_ENABLED = '${CSRF_ENABLED:-TRUE}'

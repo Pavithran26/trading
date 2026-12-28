@@ -43,7 +43,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libgomp1 \
     libgfortran5 \
     chromium \
-    fonts-liberation && \
+    fonts-liberation \
+    gosu && \
     ln -fs /usr/share/zoneinfo/Asia/Kolkata /etc/localtime && \
     dpkg-reconfigure -f noninteractive tzdata && \
     apt-get clean && rm -rf /var/lib/apt/lists/*
@@ -82,10 +83,11 @@ RUN mkdir -p /app/log /app/log/strategies /app/db /app/tmp /app/tmp/numba_cache 
 # 5 – entrypoint script and fix line endings
 #     start.sh runs the web server launcher and its helpers when .env asks for
 #     gthread, so they lose any Windows line endings too (bash cannot run them).
+COPY --chown=root:root railway-entrypoint.sh /app/railway-entrypoint.sh
 COPY --chown=appuser:appuser start.sh /app/start.sh
-RUN sed -i 's/\r$//' /app/start.sh /app/install/openalgo-gunicorn.sh \
+RUN sed -i 's/\r$//' /app/railway-entrypoint.sh /app/start.sh /app/install/openalgo-gunicorn.sh \
         /app/install/lib/resolve_runtime.py /app/install/lib/gunicorn_hooks.py && \
-    chmod +x /app/start.sh
+    chmod 755 /app/railway-entrypoint.sh /app/start.sh
 # ---- RUNTIME ENVS --------------------------------------------------------- #
 # Limit OpenBLAS/NumPy threads to prevent RLIMIT_NPROC exhaustion in Docker
 # See: https://github.com/marketcalls/openalgo/issues/822
@@ -106,6 +108,7 @@ ENV PATH="/app/.venv/bin:$PATH" \
     BROWSER_PATH=/usr/bin/chromium \
     CHROME_BIN=/usr/bin/chromium
 # --------------------------------------------------------------------------- #
-USER appuser
+USER root
 EXPOSE 5000
+ENTRYPOINT ["/app/railway-entrypoint.sh"]
 CMD ["/app/start.sh"]
