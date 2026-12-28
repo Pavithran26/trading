@@ -92,7 +92,7 @@ const DYNAMIC_TITLES: Array<{ pattern: RegExp; title: string }> = [
 
 /**
  * The browser tab's title for a path, written into document.title as
- * "<title> | OpenAlgo". The top bar reads it too, after its own names
+ * "<title> | TradeMart". The top bar reads it too, after its own names
  * (`pageHeading` in components/layout/navPlace.ts).
  */
 export function getPageTitle(pathname: string): string {
@@ -106,7 +106,7 @@ export function getPageTitle(pathname: string): string {
     }
   }
 
-  return 'OpenAlgo'
+  return 'TradeMart'
 }
 
 export function usePageTitle() {
@@ -114,6 +114,6 @@ export function usePageTitle() {
 
   useEffect(() => {
     const title = getPageTitle(pathname)
-    document.title = title === 'OpenAlgo' ? 'OpenAlgo' : `${title} | OpenAlgo`
+    document.title = title === 'TradeMart' ? 'TradeMart' : `${title} | TradeMart`
   }, [pathname])
 }
