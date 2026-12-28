@@ -27,13 +27,13 @@ export function BrandMark({
 }: BrandMarkProps) {
   return (
     <>
-      <img src="/logo.png" alt="OpenAlgo" className="size-6" />
+      <img src="/logo.png" alt="TradeMart" className="size-6" />
       {wordmark && (
         <span
           aria-hidden={readWordmark ? undefined : true}
           className={cn(WORDMARK, wordmarkClassName)}
         >
-          OpenAlgo
+          TradeMart
         </span>
       )}
     </>

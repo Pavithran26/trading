@@ -91,9 +91,9 @@ export function PublicMenuSheet({ page }: { page: PublicPage }) {
         <div
           className={cn('flex h-14 shrink-0 items-center gap-3 border-b border-line px-4', RULE)}
         >
-          <img src="/logo.png" alt="OpenAlgo" className="size-6" />
+          <img src="/logo.png" alt="TradeMart" className="size-6" />
           <span className="text-lg leading-7 font-semibold tracking-[-0.02em] font-stretch-[112.5%]">
-            OpenAlgo
+            TradeMart
           </span>
         </div>
         <div className="flex flex-col gap-1 p-2">

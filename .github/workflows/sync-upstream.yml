@@ -1,10 +1,9 @@
-name: Sync upstream OpenAlgo
+name: Daily upstream sync
 
 on:
-  # Poll upstream frequently. GitHub Actions cannot subscribe directly to
-  # push events in a repository we do not administer.
+  # 00:30 UTC is 06:00 Asia/Kolkata. GitHub may start scheduled jobs a little late.
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "30 0 * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,7 +16,7 @@ concurrency:
 
 jobs:
   sync:
-    if: github.repository == 'Pavithran26/openalgo'
+    if: github.repository == 'Pavithran26/trading'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
