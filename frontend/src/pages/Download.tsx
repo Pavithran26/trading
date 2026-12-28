@@ -65,10 +65,10 @@ function ExternalTextLink({ href, children }: { href: string; children: ReactNod
   )
 }
 
-// Every way to reach one OpenAlgo. The phone and TV apps sign in to the trader's
+// Every way to reach one TradeMart. The phone and TV apps sign in to the trader's
 // own server with a code approved in Admin, Device sign-in.
 const WAYS_TO_USE: { name: string; detail: ReactNode }[] = [
-  { name: 'OpenAlgo web', detail: 'On your own server, in any browser. You are using it now.' },
+  { name: 'TradeMart web', detail: 'On your own server, in any browser. You are using it now.' },
   {
     name: 'OpenAlgo Desktop',
     detail: 'The whole platform on your own computer. Download it below.',
@@ -81,7 +81,7 @@ const WAYS_TO_USE: { name: string; detail: ReactNode }[] = [
         <ExternalTextLink href="https://play.google.com/store/apps/details?id=in.openalgo.mobile">
           Google Play
         </ExternalTextLink>
-        . Signs in to your OpenAlgo with a code.
+        . Signs in to your TradeMart with a code.
       </>
     ),
   },
@@ -176,10 +176,10 @@ const products: Product[] = [
     },
     sections: [
       {
-        title: 'Works like OpenAlgo web',
+        title: 'Works like TradeMart web',
         items: [
           'The same screens, REST API and market data WebSocket, on the same addresses (127.0.0.1:5000 and 8765).',
-          'Connects to all 40 brokers of OpenAlgo web, Indian brokers and crypto exchanges alike.',
+          'Connects to all 40 brokers of TradeMart web, Indian brokers and crypto exchanges alike.',
           'TradingView, Amibroker, Excel, the Python SDK and MCP clients connect to it unchanged.',
         ],
       },
@@ -197,7 +197,7 @@ const products: Product[] = [
       {
         title: 'Safety',
         items: [
-          'Broker credentials and keys are stored encrypted, with a key locked by your OpenAlgo password.',
+          'Broker credentials and keys are stored encrypted, with a key locked by your TradeMart password.',
           'Updates are signed and checked before they install.',
           'Free and open source.',
         ],
@@ -216,7 +216,7 @@ const products: Product[] = [
         </ExternalTextLink>
         .
       </>,
-      'Python Strategies stay on OpenAlgo web.',
+      'Python Strategies stay on TradeMart web.',
       'Already installed? OpenAlgo Desktop offers new versions as an in-app update.',
     ],
   },
@@ -226,7 +226,7 @@ const products: Product[] = [
     version: FASTSCALPER_VERSION,
     license: 'MIT',
     description:
-      'A lightweight desktop app for quick scalping orders. It sends every order through your OpenAlgo, so it works with whichever broker you are logged in to.',
+      'A lightweight desktop app for quick scalping orders. It sends every order through your TradeMart, so it works with whichever broker you are logged in to.',
     releaseUrl: `https://github.com/marketcalls/fastscalper-tauri/releases/tag/v${FASTSCALPER_VERSION}`,
     downloads: {
       windows: [
@@ -291,7 +291,7 @@ const products: Product[] = [
         title: 'Trading',
         items: [
           'One-click Long Entry, Long Exit, Short Entry and Short Exit (LE, LX, SE, SX).',
-          'Each order is a market order placed through your OpenAlgo.',
+          'Each order is a market order placed through your TradeMart.',
           'CNC, MIS and NRML products.',
           'Voice alerts confirm each order, if you turn them on.',
         ],
@@ -299,7 +299,7 @@ const products: Product[] = [
       {
         title: 'Settings',
         items: [
-          'API key and host URL of your OpenAlgo, with a button to test the connection.',
+          'API key and host URL of your TradeMart, with a button to test the connection.',
           'Exchange and product.',
           'Settings are kept between sessions.',
         ],
@@ -325,7 +325,7 @@ const products: Product[] = [
     version: CHROME_PLUGIN_VERSION,
     license: 'MIT',
     description:
-      'Trade from your browser. The extension adds a small bar of LE, LX, SE and SX buttons to the web pages you choose and a trading panel to the Chrome toolbar, and sends each order to your OpenAlgo.',
+      'Trade from your browser. The extension adds a small bar of LE, LX, SE and SX buttons to the web pages you choose and a trading panel to the Chrome toolbar, and sends each order to your TradeMart.',
     releaseUrl: `https://github.com/marketcalls/openalgo-chrome/releases/tag/v${CHROME_PLUGIN_VERSION}`,
     files: [
       {
@@ -347,7 +347,7 @@ const products: Product[] = [
       {
         title: 'Settings',
         items: [
-          'Host URL and API key of your OpenAlgo, with a connection test that shows Sandbox or Live.',
+          'Host URL and API key of your TradeMart, with a connection test that shows Sandbox or Live.',
           'Symbol, exchange, product and quantity.',
           'An optional second click to confirm each order.',
         ],
@@ -434,7 +434,7 @@ const products: Product[] = [
         Excel.
       </>,
       <>
-        In any cell, enter <Code>=oa_api(&quot;your_api_key&quot;)</Code> once. If OpenAlgo is not
+        In any cell, enter <Code>=oa_api(&quot;your_api_key&quot;)</Code> once. If TradeMart is not
         at http://127.0.0.1:5000, add the address:{' '}
         <Code>
           =oa_api(&quot;your_api_key&quot;, &quot;v1&quot;, &quot;https://your-host&quot;)
@@ -682,7 +682,7 @@ export default function Download() {
       {/* A centred column, as the page was before v3, by the owner's choice. */}
       <main className="mx-auto w-full max-w-4xl px-4 py-8 md:px-6 md:py-12">
         <h1 className={cn(DISPLAY, 'mb-3 text-center text-foreground')}>
-          Download <span className="text-text-2">OpenAlgo</span>
+          Download <span className="text-text-2">TradeMart</span>
         </h1>
         <p className="mx-auto mb-6 max-w-2xl text-center text-sm leading-5 text-text-2 md:text-base md:leading-6">
           OpenAlgo Desktop runs the whole platform on your own computer. FastScalper, the Chrome
@@ -704,7 +704,7 @@ export default function Download() {
         <div className="flex flex-col gap-8">
           <Card className="gap-4 p-4 md:p-6">
             <div className="text-lg leading-7 font-semibold text-foreground">
-              Ways to use OpenAlgo
+              Ways to use TradeMart
             </div>
             <dl className="grid gap-x-8 gap-y-4 text-sm leading-5 sm:grid-cols-2 lg:grid-cols-3">
               {WAYS_TO_USE.map((way) => (
@@ -724,12 +724,12 @@ export default function Download() {
                 Before you use a companion app
               </div>
               <div className="text-sm leading-5 text-text-2">
-                FastScalper, the Chrome Plugin and the Excel Add-in need these from your OpenAlgo.
-                OpenAlgo Desktop needs none of them: it is OpenAlgo.
+                FastScalper, the Chrome Plugin and the Excel Add-in need these from your TradeMart.
+                OpenAlgo Desktop needs none of them: it is a standalone app.
               </div>
             </div>
             <ol className="list-decimal space-y-1.5 pl-5 text-sm leading-5 text-text-2 marker:text-text-3">
-              <li>OpenAlgo running, on this computer or on your server.</li>
+              <li>TradeMart running, on this computer or on your server.</li>
               <li>
                 An API key, from the{' '}
                 <Link to="/apikey" className={TEXT_LINK}>
@@ -738,7 +738,7 @@ export default function Download() {
                 page.
               </li>
               <li>
-                The host URL of your OpenAlgo, for example <Code>http://127.0.0.1:5000</Code>.
+                The host URL of your TradeMart, for example <Code>http://127.0.0.1:5000</Code>.
               </li>
               <li>Your broker logged in to OpenAlgo.</li>
             </ol>
